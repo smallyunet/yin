@@ -3,17 +3,17 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Yin is a typed deterministic language for portable programs and policies across constrained execution environments.">
+    <meta name="description" content="Yin is a small, typed, expression-oriented programming language.">
     <meta name="theme-color" content="#0f172a">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Yin Programming Language">
-    <meta property="og:description" content="Typed deterministic programs and policies with explicit target boundaries.">
+    <meta property="og:description" content="Try Yin in your browser.">
     <meta property="og:url" content="https://smallyunet.github.io/yin/">
     <meta property="og:image" content="https://smallyunet.github.io/yin/social-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <title>Yin Playground — Typed, Deterministic, Portable Programs</title>
+    <title>Yin Playground</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,9 +41,9 @@
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="eyebrow"><span></span> One language core. Explicit target boundaries.</div>
+          <div class="eyebrow"><span></span> A small, typed programming language.</div>
           <h1 id="hero-title">Build small programs<br><em>you can reason about.</em></h1>
-          <p>Explore Yin's implemented hosted language with immutable values, exhaustive outcomes, and strict typed boundaries. The long-term compiler architecture targets constrained runtimes without claiming those backends exist today. Your code runs entirely in the browser and is never sent to a server.</p>
+          <p>Try functions, pattern matching and immutable collections. Edit any example and run it locally in your browser.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#playground">
               Try it now
@@ -53,8 +53,8 @@
           </div>
         </div>
         <div class="hero-stats" aria-label="Project status">
-          <div><strong>0.22.0</strong><span>Current version</span></div>
-          <div><strong>176</strong><span>Rust tests</span></div>
+          <div><strong>0.23-dev</strong><span>Current version</span></div>
+          <div><strong>11</strong><span>Examples</span></div>
           <div><strong>0</strong><span>Server dependencies</span></div>
         </div>
       </section>
@@ -79,31 +79,13 @@
               <button class="example-tab example-tab-featured is-active" type="button" role="tab" aria-selected="true" data-example="dictionaries">Dict &amp; Set</button>
               <button class="example-tab" type="button" role="tab" aria-selected="false" data-example="programs">Programs</button>
               <button class="example-tab" type="button" role="tab" aria-selected="false" data-example="results">Results</button>
-              <button class="example-tab" type="button" role="tab" aria-selected="false" data-example="contracts">Contracts</button>
+              <button class="example-tab" type="button" role="tab" aria-selected="false" data-example="contracts">JSON</button>
               <button class="example-tab" type="button" role="tab" aria-selected="false" data-example="unions">Union types</button>
               <button class="example-tab" type="button" role="tab" aria-selected="false" data-example="keywords">Keyword arguments</button>
-            </div>
-          </div>
-          <div class="example-group">
-            <span class="example-group-label">Runnable demos</span>
-            <div class="example-tabs" role="tablist" aria-label="Runnable project examples">
               <button class="example-tab" type="button" role="tab" aria-selected="false" data-example="quicksort">Quick sort</button>
-              <button class="example-tab" type="button" role="tab" aria-selected="false" data-example="structuredAgent">Structured agent</button>
-              <button class="example-tab" type="button" role="tab" aria-selected="false" data-example="agentReview">Ordered policy</button>
-              <button class="example-tab" type="button" role="tab" aria-selected="false" data-example="typedTool">Typed tool</button>
-              <button class="example-tab example-tab-featured" type="button" role="tab" aria-selected="false" data-example="ethWallet">ETH wallet</button>
-              <button class="example-tab" type="button" role="tab" aria-selected="false" data-example="web3Guard">Web3 guard</button>
             </div>
           </div>
         </div>
-
-        <aside class="wallet-demo-notice is-hidden" id="wallet-demo-notice" role="note">
-          <div>
-            <strong>Browser-only educational wallet</strong>
-            <p>Web Crypto generates the key inside the local Worker. Yin receives the public address, while the private key stays outside program values and is hidden by default.</p>
-          </div>
-          <span>Never send funds to this demo wallet.</span>
-        </aside>
 
         <div class="workbench">
           <section class="panel editor-panel" aria-labelledby="editor-title">
@@ -163,20 +145,8 @@
                   <code id="result-value">void</code>
                 </div>
                 <div class="type-row">
-                  <span>Inferred type</span>
+                  <span>Result kind</span>
                   <code id="result-type">void</code>
-                </div>
-                <div class="wallet-secret is-hidden" id="wallet-secret">
-                  <div class="wallet-secret-heading">
-                    <span class="result-label">Demo private key</span>
-                    <span class="wallet-local-badge">Local memory only</span>
-                  </div>
-                  <p><strong>Educational demo only.</strong> Anyone with this key controls the wallet. Never fund this address.</p>
-                  <code id="wallet-secret-value">Hidden until you reveal it</code>
-                  <div class="wallet-secret-actions">
-                    <button class="text-button" id="wallet-reveal-button" type="button" aria-pressed="false">Reveal private key</button>
-                    <button class="text-button" id="wallet-copy-button" type="button" disabled>Copy private key</button>
-                  </div>
                 </div>
                 <div class="stdout-block is-hidden" id="stdout-block">
                   <span class="result-label">Standard output</span>
@@ -203,7 +173,7 @@
             <span class="section-kicker">Language tour</span>
             <h2 id="features-title">Small language. Clear semantics.</h2>
           </div>
-          <p>Yin is more than a syntax toy: its interpreter and type checker share one thoroughly tested language specification.</p>
+          <p>Explore the expressions and data types used in the examples above.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card feature-wide">
@@ -269,17 +239,10 @@
           <article class="feature-card feature-wide">
             <span class="feature-index">09</span>
             <h3>Multi-file programs</h3>
-            <p>Modules expose an explicit public surface. Every reachable dependency is type-checked and each module initializes once.</p>
+            <p>In the CLI, import selected names from another file. Each module initializes once per run.</p>
             <pre><code>(import "./validation.yin"
   [validate-config])
 (validate-config config)</code></pre>
-          </article>
-          <article class="feature-card feature-wide">
-            <span class="feature-index">10</span>
-            <h3>Optional automation profiles</h3>
-            <p>Typed tools, ordered policies, guarded hosts, and portable deterministic contracts remain available when an embedder needs explicit authority.</p>
-            <pre><code>yin --capabilities program.yin
-yin --contract-check decision.yin</code></pre>
           </article>
         </div>
       </section>

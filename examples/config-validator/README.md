@@ -1,7 +1,6 @@
 # Typed configuration validator
 
-This is a small, real multi-file CLI program rather than an Agent policy demo.
-It reads a JSON object from standard input, validates required configuration
+This example reads a JSON object from standard input, validates required configuration
 keys, supplies a deterministic default for `mode`, and writes one closed JSON
 result to standard output.
 
@@ -30,6 +29,6 @@ printf '%s' '{"host":"localhost"}' | \
 {"tag":"Invalid","missing":["port"],"message":null}
 ```
 
-The program exercises isolated modules, multi-file type checking, immutable
+The program exercises isolated modules, immutable
 `Dict` and `Set` values, safe optional lookup, `Result` handling, variants, and
 strict JSON boundaries without adding custom host code.

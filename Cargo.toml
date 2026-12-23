@@ -1,39 +1,31 @@
 [package]
 name = "yin-language"
-version = "0.22.0"
+version = "0.23.0-dev"
 edition = "2024"
 rust-version = "1.88"
-description = "A typed deterministic language for portable programs across constrained execution environments"
+description = "A small, typed, expression-oriented programming language"
 license = "AGPL-3.0-only"
 repository = "https://github.com/smallyunet/yin"
 default-run = "yin"
 
 [lib]
 name = "yin"
-path = "rust/lib.rs"
 crate-type = ["rlib", "cdylib"]
 
 [[bin]]
 name = "yin"
-path = "rust/main.rs"
+path = "src/main.rs"
 
 [dependencies]
 indexmap = { version = "2.11", features = ["serde"] }
-k256 = { version = "0.13.4", default-features = false, features = ["arithmetic"] }
 num-bigint = "0.4"
 num-traits = "0.2"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = { version = "1.0", features = ["preserve_order"] }
-sha2 = "0.10"
-sha3 = "0.10.8"
 thiserror = "2.0"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-getrandom = { version = "0.3.3", features = ["wasm_js"] }
 wasm-bindgen = "0.2"
-
-[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-fs2 = "0.4"
 
 [dev-dependencies]
 tempfile = "3.20"
@@ -41,7 +33,3 @@ tempfile = "3.20"
 [profile.release]
 lto = "thin"
 strip = true
-
-[workspace]
-members = ["vm"]
-resolver = "3"

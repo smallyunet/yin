@@ -1,11 +1,5 @@
 # Yin language reference
 
-This is a concise guide to the behavior covered by the current automated test
-suite. The normative definition is the
-[Yin 0.20 language specification](language-specification.md). Files in
-`experiments/` may use older syntax and are not normative; see the
-[historical-program classification](historical-programs.md).
-
 ## Programs and comments
 
 A file is an implicit sequence of expressions. Its result is the value of the
@@ -27,11 +21,8 @@ An entry file or another module imports selected public bindings:
 (double 21)
 ```
 
-Import paths are relative to the importing file and must end in `.yin`. Every
-reachable module is type-checked. Modules initialize once per execution,
-private bindings remain inaccessible, cycles and binding conflicts are errors,
-and same-named records or variants from different modules remain nominally
-distinct. See the [module guide](modules.md).
+
+Imports resolve relative to the importing file. The interpreter checks each loaded module separately. Imported bindings currently have type `Any` in the caller, so some errors surface only during execution.
 
 ## Values
 
@@ -72,7 +63,7 @@ re-adding a value appends it at the end. Every operation returns a new value.
 `(Option V)`. Missing keys are ordinary `none` values, never language errors or
 sentinels. Keys passed to lookup, removal, and membership checks must be
 statically compatible with `K`. Dictionary keys and Set members must have total
-structural equality; functions, tools, constructors, and other host handles are
+structural equality; functions, constructors, and other host handles are
 rejected, including at runtime when they cross an `Any` boundary.
 
 Dictionary operations are `dict/get`, `dict/put`, `dict/remove`, `dict/keys`,
@@ -110,7 +101,7 @@ must cover both variants, and each pattern binds only its typed payload.
 
 ## Structured contracts
 
-Closed variants model agent decisions without stringly typed tags:
+Closed variants describe a fixed set of alternatives:
 
 ```yin
 (variant Decision
@@ -143,27 +134,6 @@ error in both execution modes.
 ```
 
 The condition must have type `Bool`.
-
-## Ordered policies
-
-Use `policy` for a typed decision function that should read in evaluation order:
-
-```yin
-(policy review
-  ([request ReviewRequest] [-> Decision])
-  (when (= request.risk "blocked")
-    (Reject :reason "blocked by policy"))
-  (when (> request.amount 10000)
-    (NeedsApproval :reason "amount requires approval"))
-  (otherwise
-    (Approve :reason "within policy")))
-```
-
-The first matching `when` wins. Every policy requires one or more rules and one
-final `otherwise`; conditions must be `Bool`, and every outcome is checked
-against the declared return type. Policies lower to ordinary typed functions,
-so calls, lexical scope, and evaluation behavior remain unchanged. See the
-[policy guide](policies.md).
 
 ## Functions
 
@@ -328,50 +298,3 @@ yin --json program.yin < request.json
 The program must return `String` or `(Result String E)`. `Ok String` is
 unwrapped, program `print` output is routed to stderr, and an `Err` payload is
 JSON-encoded with a non-zero process status.
-
-## Typed tools and capabilities
-
-Declare a host tool with source-owned contracts and authority metadata:
-
-```yin
-(tool assess-risk RiskRequest RiskAssessment RiskFailure
-  :capability "risk.read"
-  :effect :read
-  :approval false
-  :idempotent true
-  :open-world false)
-(invoke assess-risk (RiskRequest :amount 42))
-```
-
-`invoke` returns `(Result Output (U Error ToolError))`. The host must install
-the implementation; missing authority, denied approval, transport failures,
-and contract-invalid output are ordinary `ToolError` values. Destructive tools
-must require approval. Inspect declarations without executing source using:
-
-```bash
-yin --capabilities program.yin
-```
-
-Run a program against the root-confined reference host and record a trace with
-`--guard`; verify and reproduce the final result without invoking tools with
-`--replay`. The complete command contract and host JSON format are documented
-in the [reference policy runtime guide](policy-runtime.md).
-
-## Known language gaps
-
-- record mutation and generic subscript syntax are unsupported
-- the type system is experimental and is not a formal soundness guarantee
-- there is no package manager or general-purpose native compiler; experimental
-  typed HIR covers the documented Phase 1 core and Phase 2 structured-decision
-  subsets, while the initial target-independent MIR covers a smaller pure,
-  data-returning subset
-- `portable-bytecode-v1` compiles a deliberately restricted decision subset to
-  `.ybc` for the fuel-metered Rust VM; it is not a hostile-process sandbox
-- EVM, SVM, RISC-V, and Bitcoin are documented target designs, not implemented
-  backends in Yin 0.22.0
-- `yin check --target` validates one source file today; imported module graphs,
-  target ABI/resource validation, and designed-only backend validators remain
-  incomplete
-- the LSP currently provides diagnostics and formatting, but not semantic
-  navigation or completion
-- several files under `experiments/` represent abandoned syntax designs

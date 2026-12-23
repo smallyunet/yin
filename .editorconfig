@@ -6,14 +6,10 @@ end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[*.java]
+[*.rs]
 indent_style = space
 indent_size = 4
 
-[{*.xml,*.yml,*.yaml}]
+[{*.yml,*.yaml}]
 indent_style = space
 indent_size = 2
-
-[*.cmd]
-end_of_line = crlf
-trim_trailing_whitespace = false

@@ -9,24 +9,25 @@ vm.runInThisContext(fs.readFileSync("site/runtime/yin.js", "utf8"));
   const evaluate = (source, input = "") =>
     JSON.parse(wasm_bindgen.evaluate(source, input, "[]"));
 
+  const app = fs.readFileSync("site/app.js", "utf8");
+  const html = fs.readFileSync("site/index.html", "utf8");
+  const definitions = app.slice(0, app.indexOf("const editor ="));
+  const { examples, exampleInputs } = vm.runInNewContext(
+    definitions + "\n({ examples, exampleInputs })"
+  );
+  const tabs = [...html.matchAll(/data-example="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(tabs.sort(), Object.keys(examples).sort());
+  for (const name of tabs) {
+    const result = evaluate(examples[name], exampleInputs[name]);
+    assert.equal(result.ok, true, name + ": " + JSON.stringify(result.error));
+  }
+
   const evaluation = evaluate(`
     (record Box [value Int])
     (field (Box :value 42) :value)
   `);
   assert.equal(evaluation.ok, true);
   assert.equal(evaluation.value, "42");
-
-  const orderedPolicy = evaluate(`
-    (record Request [risk String] [amount Int])
-    (policy decide
-      ([request Request] [-> String])
-      (when (= request.risk "blocked") "reject")
-      (when (> request.amount 1000) "approval")
-      (otherwise "approve"))
-    (decide (Request :risk "low" :amount 2500))
-  `);
-  assert.equal(orderedPolicy.ok, true);
-  assert.equal(orderedPolicy.value, '"approval"');
 
   const diagnostic = evaluate("(field 42 :value)");
   assert.equal(diagnostic.ok, false);
@@ -58,14 +59,6 @@ vm.runInThisContext(fs.readFileSync("site/runtime/yin.js", "utf8"));
   `);
   assert.equal(structuredContract.ok, true);
   assert.match(structuredContract.value, /Approve/);
-
-  const wallet = evaluate(fs.readFileSync("examples/web3/eth-wallet/main.yin", "utf8"));
-  assert.equal(wallet.ok, true);
-  assert.match(wallet.value, /^"0x[0-9A-Fa-f]{40}"$/);
-  const privateKey = wasm_bindgen.take_browser_secret();
-  assert.match(privateKey, /^0x[0-9a-f]{64}$/);
-  assert.equal(wasm_bindgen.take_browser_secret(), "");
-  assert.doesNotMatch(JSON.stringify(wallet), new RegExp(privateKey.slice(2)));
 
   console.log("Rust/Wasm browser runtime smoke test passed");
 })().catch((error) => {
